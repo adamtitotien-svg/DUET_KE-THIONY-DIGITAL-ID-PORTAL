@@ -30,7 +30,7 @@
     .album-tab.active, .album-tab:hover { background: var(--primary); color: #fff; }
     .album-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--accent-light); border: 1px solid var(--accent); color: var(--primary); padding: 12px 18px; border-radius: 12px; margin-bottom: 22px; font-weight: 700; font-size: 0.92rem; }
     .open-panel { display: none; background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); border-top: 5px solid var(--accent); }
-    .open-panel.open { display: block; }
+    .open-panel.open { display: block !important; }
     .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
     .panel-title { margin: 0; color: var(--primary); font-size: 1.35rem; }
     .close-btn { background: #e2e8f0; color: #0f172a; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
@@ -68,7 +68,7 @@
     .id-name-styled { display: inline-block; font-size: 0.96rem; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; color: var(--primary); border-bottom: 2.5px solid var(--accent); padding-bottom: 2px; }
     .id-footer { background: var(--accent-light); padding: 9px 16px; font-size: 0.74rem; color: #1e293b; border-top: 1px solid #fde68a; display: flex; justify-content: space-between; font-weight: 600; }
     .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 200; padding: 20px; align-items: center; justify-content: center; }
-    .lightbox-overlay.open { display: flex; }
+    .lightbox-overlay.open { display: flex !important; }
     .lightbox-box { background: #fff; color: var(--text); max-width: 780px; width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); border-top: 5px solid var(--accent); }
     .lightbox-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; background: var(--primary); color: #fff; }
     .lightbox-img-wrap { background: #0f172a; display: flex; align-items: center; justify-content: center; max-height: 68vh; overflow: hidden; }
@@ -162,4 +162,255 @@
         <div class="gallery-card" data-album="milestones"><img src="1797362539692.jpg" alt="1797362539692.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo 37</h4><p>1797362539692.jpg</p></div></div>
         <div class="gallery-card" data-album="gatherings"><img src="1797362565597.jpg" alt="1797362565597.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Gatherings & Unity</span><h4>Photo 38</h4><p>1797362565597.jpg</p></div></div>
         <div class="gallery-card" data-album="youth-heritage"><img src="1797362630540.jpg" alt="1797362630540.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Youth & Heritage</span><h4>Photo 39</h4><p>1797362630540.jpg</p></div></div>
-        <div class="gallery-card" data-album="milestones"><img src="1797362639396.jpg" alt="1797362639396.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo
+        <div class="gallery-card" data-album="milestones"><img src="1797362639396.jpg" alt="1797362639396.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo 40</h4><p>1797362639396.jpg</p></div></div>
+        <div class="gallery-card" data-album="gatherings"><img src="1797362644139.jpg" alt="1797362644139.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Gatherings & Unity</span><h4>Photo 41</h4><p>1797362644139.jpg</p></div></div>
+        <div class="gallery-card" data-album="youth-heritage"><img src="1797362784285.jpg" alt="1797362784285.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Youth & Heritage</span><h4>Photo 42</h4><p>1797362784285.jpg</p></div></div>
+        <div class="gallery-card" data-album="milestones"><img src="1797362788544.jpg" alt="1797362788544.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo 43</h4><p>1797362788544.jpg</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="id-portal" class="id-section-bg">
+    <div id="id-panel" class="section open-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Official Duet Ke Thiony Member ID Portal</h2>
+        <button type="button" class="close-btn" onclick="closeIdPanel()">Close ID Card</button>
+      </div>
+      <p class="section-sub">Type your own name in the space below, fill your details, upload your passport photo, and download your official Duet Ke Thiony ID card.</p>
+      <div class="id-grid">
+        <div class="card-box">
+          <h3 style="margin-top:0; color:var(--primary);">Member Registration Form</h3>
+          <label for="in-name">Full Name</label>
+          <input type="text" id="in-name" placeholder="Example: ADAM TITO TIEN" oninput="updateCard()" />
+          <label for="in-role">Member Role / Title</label>
+          <select id="in-role" onchange="updateCard()">
+            <option value="General Member">General Member</option>
+            <option value="Youth Member">Youth Member</option>
+            <option value="Committee Member">Committee Member</option>
+            <option value="Community Elder">Community Elder</option>
+            <option value="Executive Leader">Executive Leader</option>
+          </select>
+          <label for="in-location">Current Location / Area</label>
+          <input type="text" id="in-location" placeholder="e.g., Juba, South Sudan" oninput="updateCard()" />
+          <label for="in-phone">Phone Number</label>
+          <input type="text" id="in-phone" placeholder="e.g., +211 9XX XXX XXX" oninput="updateCard()" />
+          <label for="in-photo">Upload Passport Photo</label>
+          <input type="file" id="in-photo" accept="image/*" onchange="loadPhoto(event)" />
+          <button type="button" class="submit-btn" onclick="downloadID()">Download Official ID Card (PNG)</button>
+        </div>
+
+        <div class="card-box id-wrapper">
+          <h3 style="margin-top:0; color:var(--primary);">Live ID Card Preview</h3>
+          <div id="id-card">
+            <div class="id-header">
+              <h2>Duet Ke Thiony · DUET KE THIONY DA AKUEL DE GOC</h2>
+              <span>OFFICIAL MEMBERSHIP CARD</span>
+            </div>
+            <div class="id-body">
+              <img id="card-photo" class="id-photo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='120'><rect width='100%' height='100%' fill='%23e2e8f0'/><text x='50%' y='50%' font-size='12' text-anchor='middle' fill='%2364748b' dy='.3em'>Photo</text></svg>" alt="Member Photo" />
+              <div class="id-details">
+                <div><span class="id-label">Full Name</span><span class="id-name-styled" id="card-name">ADAM TITO TIEN</span></div>
+                <div><span class="id-label">Role</span><span class="id-value" id="card-role">General Member</span></div>
+                <div><span class="id-label">Location</span><span class="id-value" id="card-location">Juba, South Sudan</span></div>
+                <div><span class="id-label">Phone</span><span class="id-value" id="card-phone">+211 --- --- ---</span></div>
+              </div>
+            </div>
+            <div class="id-footer">
+              <span>ID: <strong id="card-id">DTAG-2026-1001</strong></span>
+              <span>Issued: 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="photo-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lb-title" onclick="handleBackdropClick(event)">
+    <div class="lightbox-box">
+      <div class="lightbox-header">
+        <div>
+          <div id="lb-album" style="font-size:0.74rem; color:#fde68a; font-weight:700; text-transform:uppercase;"></div>
+          <h3 id="lb-title" style="margin:2px 0 0; font-size:1.05rem;"></h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeLightbox()">Close ✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <span id="lb-file" style="font-size:0.85rem; color:#475569; font-weight:600;"></span>
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-nav-btn" onclick="stepLightbox(-1)">← Previous</button>
+          <button type="button" class="lightbox-nav-btn" onclick="stepLightbox(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Duet Ke Thiony — DUET KE THIONY DA AKUEL DE GOC</strong><br />
+    &copy; 2026 Official Community Membership Portal. All Rights Reserved.
+  </footer>
+
+  <script>
+    let activeAlbum = null;
+    let lbCards = [];
+    let lbIndex = 0;
+
+    function closeAlbumPanel() {
+      activeAlbum = null;
+      const panel = document.getElementById('album-panel');
+      if (panel) panel.classList.remove('open');
+      document.querySelectorAll('.album-tab').forEach(b => b.classList.remove('active'));
+      const navBtn = document.getElementById('nav-albums-btn');
+      if (navBtn) navBtn.classList.remove('active');
+    }
+
+    function closeIdPanel() {
+      const panel = document.getElementById('id-panel');
+      if (panel) panel.classList.remove('open');
+      const navBtn = document.getElementById('nav-id-btn');
+      if (navBtn) navBtn.classList.remove('active');
+    }
+
+    function closeAllPanels() {
+      closeAlbumPanel();
+      closeIdPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAlbum(album, labelText, btn) {
+      activeAlbum = album || 'all';
+      document.querySelectorAll('.album-tab').forEach(b => b.classList.remove('active'));
+      const targetBtn = btn || document.querySelector('.album-tab[data-album="' + activeAlbum + '"]');
+      if (targetBtn) targetBtn.classList.add('active');
+      const navBtn = document.getElementById('nav-albums-btn');
+      if (navBtn) navBtn.classList.add('active');
+      const titleEl = document.getElementById('album-panel-title');
+      if (titleEl) titleEl.textContent = labelText || 'All Albums';
+      const bannerLabel = document.getElementById('album-banner-label');
+      if (bannerLabel) bannerLabel.textContent = 'Viewing: ' + (labelText || 'All Albums');
+      let count = 0;
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        const match = activeAlbum === 'all' || card.dataset.album === activeAlbum;
+        card.classList.toggle('hidden', !match);
+        if (match) count++;
+      });
+      const countEl = document.getElementById('album-banner-count');
+      if (countEl) countEl.textContent = count + ' photos shown';
+      const panel = document.getElementById('album-panel');
+      if (panel) {
+        panel.classList.add('open');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleAlbum(album, labelText, btn) {
+      const panel = document.getElementById('album-panel');
+      if (activeAlbum === album && panel && panel.classList.contains('open')) {
+        closeAlbumPanel();
+        return;
+      }
+      openAlbum(album, labelText, btn);
+    }
+
+    function toggleIdCard() {
+      const panel = document.getElementById('id-panel');
+      if (!panel) return;
+      const willOpen = !panel.classList.contains('open');
+      panel.classList.toggle('open', willOpen);
+      const navBtn = document.getElementById('nav-id-btn');
+      if (navBtn) navBtn.classList.toggle('active', willOpen);
+      if (willOpen) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateCard() {
+      document.getElementById('card-name').textContent = document.getElementById('in-name').value || 'ADAM TITO TIEN';
+      document.getElementById('card-role').textContent = document.getElementById('in-role').value;
+      document.getElementById('card-location').textContent = document.getElementById('in-location').value || 'Juba, South Sudan';
+      document.getElementById('card-phone').textContent = document.getElementById('in-phone').value || '+211 --- --- ---';
+    }
+
+    function loadPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) { document.getElementById('card-photo').src = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadID() {
+      if (typeof html2canvas !== 'function') return;
+      const card = document.getElementById('id-card');
+      const memberName = (document.getElementById('in-name').value || 'ADAM_TITO_TIEN').trim().replace(/\s+/g, '_');
+      html2canvas(card, { scale: 3, useCORS: true }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = memberName + '_DUET_KE_THIONY_ID.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    function getVisibleCards() {
+      return Array.from(document.querySelectorAll('.gallery-card:not(.hidden)'));
+    }
+
+    function openLightboxByCard(card) {
+      lbCards = getVisibleCards();
+      lbIndex = Math.max(0, lbCards.indexOf(card));
+      renderLightbox();
+      const lb = document.getElementById('photo-lightbox');
+      if (lb) lb.classList.add('open');
+    }
+
+    function renderLightbox() {
+      const card = lbCards[lbIndex];
+      if (!card) return;
+      const img = card.querySelector('img');
+      const badge = card.querySelector('.gallery-album-badge');
+      const title = card.querySelector('h4');
+      const file = card.querySelector('p');
+      document.getElementById('lb-img').src = img ? img.src : '';
+      document.getElementById('lb-img').alt = img ? img.alt : '';
+      document.getElementById('lb-album').textContent = badge ? badge.textContent : '';
+      document.getElementById('lb-title').textContent = title ? title.textContent : 'Photo';
+      document.getElementById('lb-file').textContent = file ? file.textContent : '';
+    }
+
+    function stepLightbox(delta) {
+      if (!lbCards.length) return;
+      lbIndex = (lbIndex + delta + lbCards.length) % lbCards.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('photo-lightbox');
+      if (lb) lb.classList.remove('open');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'photo-lightbox') closeLightbox();
+    }
+
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      card.addEventListener('click', () => openLightboxByCard(card));
+    });
+
+    document.addEventListener('keydown', event => {
+      const lb = document.getElementById('photo-lightbox');
+      if (!lb || !lb.classList.contains('open')) return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowRight') stepLightbox(1);
+      if (event.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    const cardIdEl = document.getElementById('card-id');
+    if (cardIdEl) {
+      const randNum = Math.floor(1000 + Math.random() * 9000);
+      cardIdEl.textContent = 'DTAG-2026-' + randNum;
+    }
+  </script>
+</body>
+</html>
