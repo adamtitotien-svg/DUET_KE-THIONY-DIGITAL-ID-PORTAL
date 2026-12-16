@@ -211,7 +211,7 @@
         <h2 class="panel-title">DUET KE THIONY GOC Music & Audio</h2>
         <button type="button" class="close-btn" onclick="closeMusicPanel()">Close Music</button>
       </div>
-      <p class="section-sub">Tap or click any song card to start or pause playback. Verify each <code>src</code> below matches the exact filename in your repository (under 25 MB).</p>
+      <p class="section-sub">Tap or click any song card to start or pause playback. Multiple songs can play at the same time. Verify each <code>src</code> below matches the exact filename in your repository (under 25 MB).</p>
 
       <div class="audio-grid">
         <div class="audio-card" onclick="toggleCardAudio(this)">
@@ -352,14 +352,6 @@
     let lbCards = [];
     let lbIndex = 0;
 
-    function pauseOtherAudios(currentAudio) {
-      document.querySelectorAll('#music-section audio').forEach(player => {
-        if (player !== currentAudio) {
-          player.pause();
-        }
-      });
-    }
-
     function syncAudioStates() {
       document.querySelectorAll('#music-section .audio-card').forEach(card => {
         const audio = card.querySelector('audio');
@@ -376,7 +368,6 @@
       const audio = card ? card.querySelector('audio') : null;
       if (!audio) return;
       if (audio.paused) {
-        pauseOtherAudios(audio);
         audio.play().catch(() => {});
       } else {
         audio.pause();
@@ -386,10 +377,7 @@
 
     document.querySelectorAll('#music-section audio').forEach(audio => {
       audio.addEventListener('click', event => event.stopPropagation());
-      audio.addEventListener('play', () => {
-        pauseOtherAudios(audio);
-        syncAudioStates();
-      });
+      audio.addEventListener('play', syncAudioStates);
       audio.addEventListener('pause', syncAudioStates);
       audio.addEventListener('ended', syncAudioStates);
     });
