@@ -115,7 +115,7 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav aria-label="Primary Navigation">
     <div class="nav-brand">DUET KE THIONY GOC · DUET KE THIONY DA AKUEI DE GOC</div>
     <div class="nav-links">
       <button type="button" id="nav-home-btn" class="nav-btn active" onclick="showPage('home')">Home</button>
@@ -467,8 +467,23 @@
     let lbCards = [];
     let lbIndex = 0;
 
+    function pauseAllMedia() {
+      document.querySelectorAll('audio, video').forEach(media => {
+        media.pause();
+      });
+      syncAudioStates();
+    }
+
     function showPage(pageName) {
       const target = pageName || 'home';
+      if (target !== 'music') {
+        document.querySelectorAll('#page-music audio').forEach(audio => audio.pause());
+      }
+      if (target !== 'videos') {
+        document.querySelectorAll('#page-videos video').forEach(video => video.pause());
+      }
+      syncAudioStates();
+
       document.querySelectorAll('.subpage-section').forEach(sec => {
         sec.classList.remove('active-page');
       });
