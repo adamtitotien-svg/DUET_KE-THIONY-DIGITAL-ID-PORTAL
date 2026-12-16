@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DUET KE THIONY GOC — DUET KE THIONY DA AKUEI DE GOC Portal & Member ID</title>
-  <meta name="description" content="Official DUET KE THIONY GOC community portal for DUET KE THIONY DA AKUEI DE GOC. Browse photo albums, click to play community music and audio tracks, and generate your official Membership ID card." />
+  <meta name="description" content="Official DUET KE THIONY GOC community portal for DUET KE THIONY DA AKUEI DE GOC. Browse photo albums, community music and videos, and generate your official Membership ID card." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root { --primary: #0f3d2e; --primary-mid: #166534; --accent: #f59e0b; --accent-light: #fef3c7; --bg: #f8fafc; --text: #0f172a; }
@@ -15,6 +15,11 @@
     .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .nav-btn { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); padding: 7px 13px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
     .nav-btn.active, .nav-btn:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    /* Dedicated sub-pages are hidden on Home and shown one at a time */
+    .subpage-section { display: none; min-height: 60vh; }
+    .subpage-section.active-page { display: block; }
+
     .hero { position: relative; background: linear-gradient(135deg, rgba(15, 61, 46, 0.88), rgba(6, 78, 59, 0.78)), url('1797362186936.jpg') center/cover no-repeat, url('1797358603304.jpg') center/cover no-repeat; color: #fff; text-align: center; padding: 84px 20px 76px; border-bottom: 6px solid var(--accent); }
     .hero-badge { display: inline-block; background: rgba(245, 158, 11, 0.2); border: 1px solid var(--accent); color: #fde68a; padding: 6px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
     .hero h1 { margin: 0 auto 16px; max-width: 820px; font-size: 2.3rem; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
@@ -29,8 +34,7 @@
     .album-tab { padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--primary); background: #fff; color: var(--primary); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .album-tab.active, .album-tab:hover { background: var(--primary); color: #fff; }
     .album-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--accent-light); border: 1px solid var(--accent); color: var(--primary); padding: 12px 18px; border-radius: 12px; margin-bottom: 22px; font-weight: 700; font-size: 0.92rem; }
-    .open-panel { display: none; background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); border-top: 5px solid var(--accent); }
-    .open-panel.open { display: block !important; }
+    .open-panel { display: block; background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); border-top: 5px solid var(--accent); }
     .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
     .panel-title { margin: 0; color: var(--primary); font-size: 1.35rem; }
     .close-btn { background: #e2e8f0; color: #0f172a; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
@@ -46,19 +50,26 @@
     .gallery-caption h4 { margin: 0 0 3px; color: var(--primary); font-size: 0.98rem; }
     .gallery-caption p { margin: 0; color: #64748b; font-size: 0.8rem; word-break: break-all; }
 
-    /* Music & Audio Cards */
+    /* Music & Video Grids */
     .audio-section-bg { background: #f1f5f9; border-top: 1px solid #cbd5e1; }
-    .audio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    @media (max-width: 900px) { .audio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .audio-grid { grid-template-columns: 1fr; } }
-    .audio-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .video-section-bg { background: #f8fafc; border-top: 1px solid #cbd5e1; }
+    .audio-grid, .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 900px) { .audio-grid, .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .audio-grid, .video-grid { grid-template-columns: 1fr; } }
+    .audio-card, .video-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .audio-card { cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
     .audio-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,0.1); }
     .audio-card.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
     .audio-top { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; padding: 16px; border-bottom: 3px solid var(--accent); }
-    .audio-top h4 { margin: 4px 0 0; font-size: 1rem; color: #fff; }
+    .audio-top h4, .video-body h4 { margin: 4px 0 0; font-size: 1rem; }
+    .audio-top h4 { color: #fff; }
+    .video-body h4 { color: var(--primary); }
     .audio-top audio { width: 100%; margin-top: 12px; height: 36px; }
+    .video-card video { width: 100%; height: 210px; object-fit: cover; background: #0f172a; display: block; }
+    .video-body { padding: 14px 16px; }
+    .video-body p, .audio-meta p { margin: 6px 0 0; color: #64748b; font-size: 0.82rem; word-break: break-all; }
     .audio-meta { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .audio-meta p { margin: 0; color: #64748b; font-size: 0.82rem; word-break: break-all; }
+    .audio-meta p { margin: 0; }
     .play-status { font-size: 0.75rem; font-weight: 800; color: var(--primary); background: var(--accent-light); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
 
     .id-section-bg { background: #eef2f6; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
@@ -107,39 +118,42 @@
   <nav>
     <div class="nav-brand">DUET KE THIONY GOC · DUET KE THIONY DA AKUEI DE GOC</div>
     <div class="nav-links">
-      <button type="button" class="nav-btn active" onclick="closeAllPanels()">Home</button>
-      <button type="button" id="nav-albums-btn" class="nav-btn" onclick="openAlbum('all', 'All Albums', document.querySelector('[data-album=\"all\"]'))">Albums</button>
-      <button type="button" id="nav-music-btn" class="nav-btn" onclick="openMusicSection()">Music & Audio</button>
-      <button type="button" id="nav-id-btn" class="nav-btn" onclick="toggleIdCard()">Member ID Card</button>
+      <button type="button" id="nav-home-btn" class="nav-btn active" onclick="showPage('home')">Home</button>
+      <button type="button" id="nav-images-btn" class="nav-btn" onclick="showPage('images')">Images</button>
+      <button type="button" id="nav-music-btn" class="nav-btn" onclick="showPage('music')">Music</button>
+      <button type="button" id="nav-videos-btn" class="nav-btn" onclick="showPage('videos')">Videos</button>
+      <button type="button" id="nav-id-btn" class="nav-btn" onclick="showPage('id')">Member ID Card</button>
     </div>
   </nav>
 
   <section id="home" class="hero">
     <div class="hero-badge">Official DUET KE THIONY GOC Community Portal</div>
     <h1>DUET KE THIONY GOC — DUET KE THIONY DA AKUEI DE GOC</h1>
-    <p>Unity, Heritage, and Community Progress. Browse DUET KE THIONY GOC photo albums, tap any song to play music, or generate your Member ID card.</p>
+    <p>Unity, Heritage, and Community Progress. Open the Images, Music, Videos, or Member ID Card page from the buttons below or in the top menu.</p>
     <div class="hero-actions">
-      <button type="button" class="btn-gold" onclick="toggleIdCard()">Open Member ID Card</button>
-      <button type="button" class="btn-outline" onclick="openAlbum('all', 'All Albums', document.querySelector('[data-album=\"all\"]'))">Open All Albums</button>
-      <button type="button" class="btn-outline" onclick="openMusicSection()">Music & Audio</button>
+      <button type="button" class="btn-gold" onclick="showPage('images')">Images Page</button>
+      <button type="button" class="btn-outline" onclick="showPage('music')">Music Page</button>
+      <button type="button" class="btn-outline" onclick="showPage('videos')">Videos Page</button>
+      <button type="button" class="btn-outline" onclick="showPage('id')">Member ID Card</button>
     </div>
   </section>
 
-  <section id="gallery" class="section">
-    <h2 class="section-title">DUET KE THIONY GOC Albums</h2>
-    <p class="section-sub">Tap one album button to open it one by one, tap any photo to view it larger, or tap the same album button again to close it.</p>
+  <!-- DEDICATED IMAGES PAGE -->
+  <section id="page-images" class="section subpage-section" aria-label="Images Page">
+    <h2 class="section-title">DUET KE THIONY GOC Images Page</h2>
+    <p class="section-sub">Filter by album, click any photo to open the viewer, or return to Home.</p>
 
     <div class="album-tabs" role="tablist" aria-label="Photo Albums">
-      <button type="button" class="album-tab" data-album="all" onclick="toggleAlbum('all', 'All Albums', this)">All Albums</button>
-      <button type="button" class="album-tab" data-album="gatherings" onclick="toggleAlbum('gatherings', 'Gatherings & Unity', this)">Gatherings & Unity</button>
-      <button type="button" class="album-tab" data-album="youth-heritage" onclick="toggleAlbum('youth-heritage', 'Youth & Heritage', this)">Youth & Heritage</button>
-      <button type="button" class="album-tab" data-album="milestones" onclick="toggleAlbum('milestones', 'Milestones & Events', this)">Milestones & Events</button>
+      <button type="button" class="album-tab active" data-album="all" onclick="filterAlbum('all', 'All Albums', this)">All Albums</button>
+      <button type="button" class="album-tab" data-album="gatherings" onclick="filterAlbum('gatherings', 'Gatherings & Unity', this)">Gatherings & Unity</button>
+      <button type="button" class="album-tab" data-album="youth-heritage" onclick="filterAlbum('youth-heritage', 'Youth & Heritage', this)">Youth & Heritage</button>
+      <button type="button" class="album-tab" data-album="milestones" onclick="filterAlbum('milestones', 'Milestones & Events', this)">Milestones & Events</button>
     </div>
 
     <div id="album-panel" class="open-panel">
       <div class="panel-header">
         <h3 id="album-panel-title" class="panel-title">All Albums</h3>
-        <button type="button" class="close-btn" onclick="closeAlbumPanel()">Close Album</button>
+        <button type="button" class="close-btn" onclick="showPage('home')">Back to Home</button>
       </div>
 
       <div id="album-banner" class="album-banner">
@@ -204,160 +218,216 @@
     </div>
   </section>
 
-  <!-- MUSIC & AUDIO SECTION -->
-  <section id="music-section" class="audio-section-bg">
-    <div id="music-panel" class="section open-panel open">
-      <div class="panel-header">
-        <h2 class="panel-title">DUET KE THIONY GOC Music & Audio</h2>
-        <button type="button" class="close-btn" onclick="closeMusicPanel()">Close Music</button>
-      </div>
-      <p class="section-sub">Tap or click any song card to start or pause playback. Multiple songs can play at the same time.</p>
-
-      <div class="audio-grid">
-        <div class="audio-card" onclick="toggleCardAudio(this)">
-          <div class="audio-top">
-            <span class="gallery-album-badge">Song 01</span>
-            <h4>AN MAC MIARIAL — CHONG CHONG DE THIONY</h4>
-            <audio controls preload="metadata">
-              <source src="01 - AN MAC MIARIAL_-_CHONG CHONG DE T... AN MAC MIARIAL_-_CHONG CHONG DE THIONY.mp3" type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
-          </div>
-          <div class="audio-meta">
-            <p>File: <strong>01 - AN MAC MIARIAL_-_CHONG CHONG DE T... AN MAC MIARIAL_-_CHONG CHONG DE THIONY.mp3</strong></p>
-            <span class="play-status">Tap to Play</span>
-          </div>
+  <!-- DEDICATED MUSIC PAGE -->
+  <section id="page-music" class="audio-section-bg subpage-section" aria-label="Music Page">
+    <div class="section">
+      <div class="open-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">DUET KE THIONY GOC Music Page</h2>
+          <button type="button" class="close-btn" onclick="showPage('home')">Back to Home</button>
         </div>
+        <p class="section-sub">Tap or click any song card to play or pause. Multiple songs can play at the same time.</p>
 
-        <div class="audio-card" onclick="toggleCardAudio(this)">
-          <div class="audio-top">
-            <span class="gallery-album-badge">Song 02</span>
-            <h4>THIONY DA AKUEI — MABIONGDA BAAI KONY (LOORDIT)</h4>
-            <audio controls preload="metadata">
-              <source src="01 - THIONY DA AKUEI - MABIONGDA BAAI KONY_-_LOORDIT.mp3" type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+        <div class="audio-grid">
+          <div class="audio-card" onclick="toggleCardAudio(this)">
+            <div class="audio-top">
+              <span class="gallery-album-badge">Song 01</span>
+              <h4>AN MAC MIARIAL — CHONG CHONG DE THIONY</h4>
+              <audio controls preload="metadata">
+                <source src="01 - AN MAC MIARIAL_-_CHONG CHONG DE T... AN MAC MIARIAL_-_CHONG CHONG DE THIONY.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-meta">
+              <p>File: <strong>01 - AN MAC MIARIAL_-_CHONG CHONG DE T... AN MAC MIARIAL_-_CHONG CHONG DE THIONY.mp3</strong></p>
+              <span class="play-status">Tap to Play</span>
+            </div>
           </div>
-          <div class="audio-meta">
-            <p>File: <strong>01 - THIONY DA AKUEI - MABIONGDA BAAI KONY_-_LOORDIT.mp3</strong></p>
-            <span class="play-status">Tap to Play</span>
-          </div>
-        </div>
 
-        <div class="audio-card" onclick="toggleCardAudio(this)">
-          <div class="audio-top">
-            <span class="gallery-album-badge">Song 03</span>
-            <h4>TIOP DE LOOI — ADUNGA DE THIONY</h4>
-            <audio controls preload="metadata">
-              <source src="01 - TIOP DE LOOI _-_ADUNGA DE THIONY - TIOP DE LOOI _-_ADUNGA DE THIONY.mp3" type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+          <div class="audio-card" onclick="toggleCardAudio(this)">
+            <div class="audio-top">
+              <span class="gallery-album-badge">Song 02</span>
+              <h4>THIONY DA AKUEI — MABIONGDA BAAI KONY (LOORDIT)</h4>
+              <audio controls preload="metadata">
+                <source src="01 - THIONY DA AKUEI - MABIONGDA BAAI KONY_-_LOORDIT.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-meta">
+              <p>File: <strong>01 - THIONY DA AKUEI - MABIONGDA BAAI KONY_-_LOORDIT.mp3</strong></p>
+              <span class="play-status">Tap to Play</span>
+            </div>
           </div>
-          <div class="audio-meta">
-            <p>File: <strong>01 - TIOP DE LOOI _-_ADUNGA DE THIONY - TIOP DE LOOI _-_ADUNGA DE THIONY.mp3</strong></p>
-            <span class="play-status">Tap to Play</span>
-          </div>
-        </div>
 
-        <div class="audio-card" onclick="toggleCardAudio(this)">
-          <div class="audio-top">
-            <span class="gallery-album-badge">Song 04</span>
-            <h4>DUET KE THIONY GOC Audio 0007</h4>
-            <audio controls preload="metadata">
-              <source src="AUD-20260416-WA0007.mp3" type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+          <div class="audio-card" onclick="toggleCardAudio(this)">
+            <div class="audio-top">
+              <span class="gallery-album-badge">Song 03</span>
+              <h4>TIOP DE LOOI — ADUNGA DE THIONY</h4>
+              <audio controls preload="metadata">
+                <source src="01 - TIOP DE LOOI _-_ADUNGA DE THIONY - TIOP DE LOOI _-_ADUNGA DE THIONY.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-meta">
+              <p>File: <strong>01 - TIOP DE LOOI _-_ADUNGA DE THIONY - TIOP DE LOOI _-_ADUNGA DE THIONY.mp3</strong></p>
+              <span class="play-status">Tap to Play</span>
+            </div>
           </div>
-          <div class="audio-meta">
-            <p>File: <strong>AUD-20260416-WA0007.mp3</strong></p>
-            <span class="play-status">Tap to Play</span>
-          </div>
-        </div>
 
-        <div class="audio-card" onclick="toggleCardAudio(this)">
-          <div class="audio-top">
-            <span class="gallery-album-badge">Song 05</span>
-            <h4>DUET KE THIONY GOC Audio 0008</h4>
-            <audio controls preload="metadata">
-              <source src="AUD-20260416-WA0008.mp3" type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+          <div class="audio-card" onclick="toggleCardAudio(this)">
+            <div class="audio-top">
+              <span class="gallery-album-badge">Song 04</span>
+              <h4>DUET KE THIONY GOC Audio 0007</h4>
+              <audio controls preload="metadata">
+                <source src="AUD-20260416-WA0007.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-meta">
+              <p>File: <strong>AUD-20260416-WA0007.mp3</strong></p>
+              <span class="play-status">Tap to Play</span>
+            </div>
           </div>
-          <div class="audio-meta">
-            <p>File: <strong>AUD-20260416-WA0008.mp3</strong></p>
-            <span class="play-status">Tap to Play</span>
-          </div>
-        </div>
 
-        <div class="audio-card" onclick="toggleCardAudio(this)">
-          <div class="audio-top">
-            <span class="gallery-album-badge">Song 06</span>
-            <h4>DUET KE THIONY GOC Audio 0009</h4>
-            <audio controls preload="metadata">
-              <source src="AUD-20260416-WA0009.mp3" type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+          <div class="audio-card" onclick="toggleCardAudio(this)">
+            <div class="audio-top">
+              <span class="gallery-album-badge">Song 05</span>
+              <h4>DUET KE THIONY GOC Audio 0008</h4>
+              <audio controls preload="metadata">
+                <source src="AUD-20260416-WA0008.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-meta">
+              <p>File: <strong>AUD-20260416-WA0008.mp3</strong></p>
+              <span class="play-status">Tap to Play</span>
+            </div>
           </div>
-          <div class="audio-meta">
-            <p>File: <strong>AUD-20260416-WA0009.mp3</strong></p>
-            <span class="play-status">Tap to Play</span>
+
+          <div class="audio-card" onclick="toggleCardAudio(this)">
+            <div class="audio-top">
+              <span class="gallery-album-badge">Song 06</span>
+              <h4>DUET KE THIONY GOC Audio 0009</h4>
+              <audio controls preload="metadata">
+                <source src="AUD-20260416-WA0009.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-meta">
+              <p>File: <strong>AUD-20260416-WA0009.mp3</strong></p>
+              <span class="play-status">Tap to Play</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="id-portal" class="id-section-bg">
-    <div id="id-panel" class="section open-panel">
-      <div class="panel-header">
-        <h2 class="panel-title">Official DUET KE THIONY GOC Member ID Portal</h2>
-        <button type="button" class="close-btn" onclick="closeIdPanel()">Close ID Card</button>
-      </div>
-      <p class="section-sub">Type your own name in the space below, fill your details, upload your passport photo, and download your official DUET KE THIONY GOC ID card.</p>
-      <div class="id-grid">
-        <div class="card-box">
-          <h3 style="margin-top:0; color:var(--primary);">Member Registration Form</h3>
-          <label for="in-name">Full Name</label>
-          <input type="text" id="in-name" placeholder="Example: ADAM TITO TIEN" oninput="updateCard()" />
-          <label for="in-role">Member Role / Title</label>
-          <select id="in-role" onchange="updateCard()">
-            <option value="General Member">General Member</option>
-            <option value="Youth Member">Youth Member</option>
-            <option value="Committee Member">Committee Member</option>
-            <option value="Community Elder">Community Elder</option>
-            <option value="Executive Leader">Executive Leader</option>
-          </select>
-          <label for="in-location">Current Location / Area</label>
-          <input type="text" id="in-location" placeholder="e.g., Juba, South Sudan" oninput="updateCard()" />
-          <label for="in-phone">Phone Number</label>
-          <input type="text" id="in-phone" placeholder="e.g., +211 9XX XXX XXX" oninput="updateCard()" />
-          <label for="in-photo">Upload Passport Photo</label>
-          <input type="file" id="in-photo" accept="image/*" onchange="loadPhoto(event)" />
-          <button type="button" class="submit-btn" onclick="downloadID()">Download Official ID Card</button>
+  <!-- DEDICATED VIDEOS PAGE -->
+  <section id="page-videos" class="video-section-bg subpage-section" aria-label="Videos Page">
+    <div class="section">
+      <div class="open-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">DUET KE THIONY GOC Videos Page</h2>
+          <button type="button" class="close-btn" onclick="showPage('home')">Back to Home</button>
         </div>
+        <p class="section-sub">Upload video files to your repository and update each <code>&lt;source src="..."&gt;</code> below to display community videos here.</p>
 
-        <div class="card-box id-wrapper">
-          <h3 style="margin-top:0; color:var(--primary);">Live ID Card Preview</h3>
-          <div id="id-card">
-            <div class="id-header">
-              <h2>DUET KE THIONY GOC · DUET KE THIONY DA AKUEI DE GOC</h2>
-              <span>OFFICIAL ID</span>
+        <div class="video-grid">
+          <div class="video-card">
+            <video controls preload="metadata">
+              <source src="video-01.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <div class="video-body">
+              <span class="gallery-album-badge">Video 01</span>
+              <h4>Community Gathering Highlight 01</h4>
+              <p>Replace <strong>video-01.mp4</strong> with your uploaded video filename.</p>
             </div>
-            <div class="id-body">
-              <div class="id-left-col">
-                <img id="card-photo" class="id-photo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='120'><rect width='100%' height='100%' fill='%23e2e8f0'/><text x='50%' y='50%' font-size='12' text-anchor='middle' fill='%2364748b' dy='.3em'>Photo</text></svg>" alt="Member Photo" />
-                <span class="id-side-tag">MEMBER</span>
-              </div>
-              <div class="id-details">
-                <div><span class="id-label">Full Name</span><span class="id-name-styled" id="card-name">ADAM TITO TIEN</span></div>
-                <div><span class="id-label">Role</span><span class="id-value" id="card-role">General Member</span></div>
-                <div><span class="id-label">Location</span><span class="id-value" id="card-location">Juba, South Sudan</span></div>
-                <div><span class="id-label">Phone</span><span class="id-value" id="card-phone">+211 --- --- ---</span></div>
-              </div>
+          </div>
+
+          <div class="video-card">
+            <video controls preload="metadata">
+              <source src="video-02.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <div class="video-body">
+              <span class="gallery-album-badge">Video 02</span>
+              <h4>Youth & Heritage Clip 02</h4>
+              <p>Replace <strong>video-02.mp4</strong> with your uploaded video filename.</p>
             </div>
-            <div class="id-footer">
-              <span>ID: <strong id="card-id">DTAG-2026-1001</strong></span>
-              <span>2026</span>
+          </div>
+
+          <div class="video-card">
+            <video controls preload="metadata">
+              <source src="video-03.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <div class="video-body">
+              <span class="gallery-album-badge">Video 03</span>
+              <h4>Milestone Event Clip 03</h4>
+              <p>Replace <strong>video-03.mp4</strong> with your uploaded video filename.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED MEMBER ID CARD PAGE -->
+  <section id="page-id" class="id-section-bg subpage-section" aria-label="Member ID Card Page">
+    <div class="section">
+      <div class="open-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Official DUET KE THIONY GOC Member ID Portal</h2>
+          <button type="button" class="close-btn" onclick="showPage('home')">Back to Home</button>
+        </div>
+        <p class="section-sub">Type your own name in the space below, fill your details, upload your passport photo, and download your official DUET KE THIONY GOC ID card.</p>
+        <div class="id-grid">
+          <div class="card-box">
+            <h3 style="margin-top:0; color:var(--primary);">Member Registration Form</h3>
+            <label for="in-name">Full Name</label>
+            <input type="text" id="in-name" placeholder="Example: ADAM TITO TIEN" oninput="updateCard()" />
+            <label for="in-role">Member Role / Title</label>
+            <select id="in-role" onchange="updateCard()">
+              <option value="General Member">General Member</option>
+              <option value="Youth Member">Youth Member</option>
+              <option value="Committee Member">Committee Member</option>
+              <option value="Community Elder">Community Elder</option>
+              <option value="Executive Leader">Executive Leader</option>
+            </select>
+            <label for="in-location">Current Location / Area</label>
+            <input type="text" id="in-location" placeholder="e.g., Juba, South Sudan" oninput="updateCard()" />
+            <label for="in-phone">Phone Number</label>
+            <input type="text" id="in-phone" placeholder="e.g., +211 9XX XXX XXX" oninput="updateCard()" />
+            <label for="in-photo">Upload Passport Photo</label>
+            <input type="file" id="in-photo" accept="image/*" onchange="loadPhoto(event)" />
+            <button type="button" class="submit-btn" onclick="downloadID()">Download Official ID Card</button>
+          </div>
+
+          <div class="card-box id-wrapper">
+            <h3 style="margin-top:0; color:var(--primary);">Live ID Card Preview</h3>
+            <div id="id-card">
+              <div class="id-header">
+                <h2>DUET KE THIONY GOC · DUET KE THIONY DA AKUEI DE GOC</h2>
+                <span>OFFICIAL ID</span>
+              </div>
+              <div class="id-body">
+                <div class="id-left-col">
+                  <img id="card-photo" class="id-photo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='120'><rect width='100%' height='100%' fill='%23e2e8f0'/><text x='50%' y='50%' font-size='12' text-anchor='middle' fill='%2364748b' dy='.3em'>Photo</text></svg>" alt="Member Photo" />
+                  <span class="id-side-tag">MEMBER</span>
+                </div>
+                <div class="id-details">
+                  <div><span class="id-label">Full Name</span><span class="id-name-styled" id="card-name">ADAM TITO TIEN</span></div>
+                  <div><span class="id-label">Role</span><span class="id-value" id="card-role">General Member</span></div>
+                  <div><span class="id-label">Location</span><span class="id-value" id="card-location">Juba, South Sudan</span></div>
+                  <div><span class="id-label">Phone</span><span class="id-value" id="card-phone">+211 --- --- ---</span></div>
+                </div>
+              </div>
+              <div class="id-footer">
+                <span>ID: <strong id="card-id">DTAG-2026-1001</strong></span>
+                <span>2026</span>
+              </div>
             </div>
           </div>
         </div>
@@ -393,12 +463,33 @@
   </footer>
 
   <script>
-    let activeAlbum = null;
+    let activeAlbum = 'all';
     let lbCards = [];
     let lbIndex = 0;
 
+    function showPage(pageName) {
+      const target = pageName || 'home';
+      document.querySelectorAll('.subpage-section').forEach(sec => {
+        sec.classList.remove('active-page');
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      const activeNav = document.getElementById('nav-' + target + '-btn');
+      if (activeNav) activeNav.classList.add('active');
+
+      if (target !== 'home') {
+        const pageEl = document.getElementById('page-' + target);
+        if (pageEl) {
+          pageEl.classList.add('active-page');
+          pageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
     function syncAudioStates() {
-      document.querySelectorAll('#music-section .audio-card').forEach(card => {
+      document.querySelectorAll('#page-music .audio-card').forEach(card => {
         const audio = card.querySelector('audio');
         const status = card.querySelector('.play-status');
         const isPlaying = audio && !audio.paused;
@@ -420,65 +511,24 @@
       syncAudioStates();
     }
 
-    document.querySelectorAll('#music-section audio').forEach(audio => {
+    document.querySelectorAll('#page-music audio').forEach(audio => {
       audio.addEventListener('click', event => event.stopPropagation());
       audio.addEventListener('play', syncAudioStates);
       audio.addEventListener('pause', syncAudioStates);
       audio.addEventListener('ended', syncAudioStates);
     });
 
-    function closeAlbumPanel() {
-      activeAlbum = null;
-      const panel = document.getElementById('album-panel');
-      if (panel) panel.classList.remove('open');
-      document.querySelectorAll('.album-tab').forEach(b => b.classList.remove('active'));
-      const navBtn = document.getElementById('nav-albums-btn');
-      if (navBtn) navBtn.classList.remove('active');
-    }
-
-    function openMusicSection() {
-      const panel = document.getElementById('music-panel');
-      if (panel) {
-        panel.classList.add('open');
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      const navBtn = document.getElementById('nav-music-btn');
-      if (navBtn) navBtn.classList.add('active');
-    }
-
-    function closeMusicPanel() {
-      document.querySelectorAll('#music-section audio').forEach(player => player.pause());
-      syncAudioStates();
-      const panel = document.getElementById('music-panel');
-      if (panel) panel.classList.remove('open');
-      const navBtn = document.getElementById('nav-music-btn');
-      if (navBtn) navBtn.classList.remove('active');
-    }
-
-    function closeIdPanel() {
-      const panel = document.getElementById('id-panel');
-      if (panel) panel.classList.remove('open');
-      const navBtn = document.getElementById('nav-id-btn');
-      if (navBtn) navBtn.classList.remove('active');
-    }
-
-    function closeAllPanels() {
-      closeAlbumPanel();
-      closeIdPanel();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openAlbum(album, labelText, btn) {
+    function filterAlbum(album, labelText, btn) {
       activeAlbum = album || 'all';
       document.querySelectorAll('.album-tab').forEach(b => b.classList.remove('active'));
       const targetBtn = btn || document.querySelector('.album-tab[data-album="' + activeAlbum + '"]');
       if (targetBtn) targetBtn.classList.add('active');
-      const navBtn = document.getElementById('nav-albums-btn');
-      if (navBtn) navBtn.classList.add('active');
+
       const titleEl = document.getElementById('album-panel-title');
       if (titleEl) titleEl.textContent = labelText || 'All Albums';
       const bannerLabel = document.getElementById('album-banner-label');
       if (bannerLabel) bannerLabel.textContent = 'Viewing: ' + (labelText || 'All Albums');
+
       let count = 0;
       document.querySelectorAll('.gallery-card').forEach(card => {
         const match = activeAlbum === 'all' || card.dataset.album === activeAlbum;
@@ -487,32 +537,6 @@
       });
       const countEl = document.getElementById('album-banner-count');
       if (countEl) countEl.textContent = count + ' photos shown';
-      const panel = document.getElementById('album-panel');
-      if (panel) {
-        panel.classList.add('open');
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function toggleAlbum(album, labelText, btn) {
-      const panel = document.getElementById('album-panel');
-      if (activeAlbum === album && panel && panel.classList.contains('open')) {
-        closeAlbumPanel();
-        return;
-      }
-      openAlbum(album, labelText, btn);
-    }
-
-    function toggleIdCard() {
-      const panel = document.getElementById('id-panel');
-      if (!panel) return;
-      const willOpen = !panel.classList.contains('open');
-      panel.classList.toggle('open', willOpen);
-      const navBtn = document.getElementById('nav-id-btn');
-      if (navBtn) navBtn.classList.toggle('active', willOpen);
-      if (willOpen) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
     }
 
     function updateCard() {
