@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DUET KE THIONY GOC — DUET KE THIONY DA AKUEI DE GOC Portal & Member ID</title>
-  <meta name="description" content="Official DUET KE THIONY GOC community portal for DUET KE THIONY DA AKUEI DE GOC. View all Duet Ke Thiony photo albums, watch videos, listen to community music and audio, and generate your official Membership ID card." />
+  <meta name="description" content="Official DUET KE THIONY GOC community portal for DUET KE THIONY DA AKUEI DE GOC. Browse photo albums, play community music and audio tracks, and generate your official Membership ID card." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root { --primary: #0f3d2e; --primary-mid: #166534; --accent: #f59e0b; --accent-light: #fef3c7; --bg: #f8fafc; --text: #0f172a; }
@@ -46,19 +46,17 @@
     .gallery-caption h4 { margin: 0 0 3px; color: var(--primary); font-size: 0.98rem; }
     .gallery-caption p { margin: 0; color: #64748b; font-size: 0.8rem; word-break: break-all; }
 
-    /* Videos & Music / Audio Section */
-    .media-section-bg { background: #f1f5f9; border-top: 1px solid #cbd5e1; }
-    .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    @media (max-width: 768px) { .media-grid { grid-template-columns: 1fr; } }
-    .media-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
-    .media-card.hidden { display: none; }
-    .media-video-wrap { background: #0f172a; }
-    .media-video-wrap video { width: 100%; max-height: 250px; display: block; background: #000; }
-    .media-audio-banner { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; padding: 18px 16px 14px; border-bottom: 3px solid var(--accent); }
-    .media-audio-banner audio { width: 100%; margin-top: 12px; height: 38px; }
-    .media-body { padding: 14px 16px; }
-    .media-body h4 { margin: 0 0 4px; color: var(--primary); font-size: 1.02rem; }
-    .media-body p { margin: 0; color: #64748b; font-size: 0.84rem; line-height: 1.45; }
+    /* Music & Audio Cards */
+    .audio-section-bg { background: #f1f5f9; border-top: 1px solid #cbd5e1; }
+    .audio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 900px) { .audio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .audio-grid { grid-template-columns: 1fr; } }
+    .audio-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .audio-top { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; padding: 16px; border-bottom: 3px solid var(--accent); }
+    .audio-top h4 { margin: 4px 0 0; font-size: 1rem; color: #fff; }
+    .audio-top audio { width: 100%; margin-top: 12px; height: 36px; }
+    .audio-meta { padding: 12px 16px; }
+    .audio-meta p { margin: 0; color: #64748b; font-size: 0.82rem; word-break: break-all; }
 
     .id-section-bg { background: #eef2f6; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
     .id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
@@ -108,7 +106,7 @@
     <div class="nav-links">
       <button type="button" class="nav-btn active" onclick="closeAllPanels()">Home</button>
       <button type="button" id="nav-albums-btn" class="nav-btn" onclick="openAlbum('all', 'All Albums', document.querySelector('[data-album=\"all\"]'))">Albums</button>
-      <button type="button" id="nav-media-btn" class="nav-btn" onclick="openMedia('all', 'All Videos & Music', document.querySelector('[data-media=\"all\"]'))">Videos & Music</button>
+      <button type="button" id="nav-music-btn" class="nav-btn" onclick="openMusicSection()">Music & Audio</button>
       <button type="button" id="nav-id-btn" class="nav-btn" onclick="toggleIdCard()">Member ID Card</button>
     </div>
   </nav>
@@ -116,11 +114,11 @@
   <section id="home" class="hero">
     <div class="hero-badge">Official DUET KE THIONY GOC Community Portal</div>
     <h1>DUET KE THIONY GOC — DUET KE THIONY DA AKUEI DE GOC</h1>
-    <p>Unity, Heritage, and Community Progress. Explore DUET KE THIONY GOC photo albums, watch community videos, listen to music and audio, or generate your Member ID card.</p>
+    <p>Unity, Heritage, and Community Progress. Browse DUET KE THIONY GOC photo albums, listen to community songs and audio tracks, or generate your Member ID card.</p>
     <div class="hero-actions">
       <button type="button" class="btn-gold" onclick="toggleIdCard()">Open Member ID Card</button>
       <button type="button" class="btn-outline" onclick="openAlbum('all', 'All Albums', document.querySelector('[data-album=\"all\"]'))">Open All Albums</button>
-      <button type="button" class="btn-outline" onclick="openMedia('all', 'All Videos & Music', document.querySelector('[data-media=\"all\"]'))">Videos & Music</button>
+      <button type="button" class="btn-outline" onclick="openMusicSection()">Music & Audio</button>
     </div>
   </section>
 
@@ -143,7 +141,7 @@
 
       <div id="album-banner" class="album-banner">
         <span id="album-banner-label">Viewing: All Albums</span>
-        <span id="album-banner-count">52 photos shown</span>
+        <span id="album-banner-count">43 photos shown</span>
       </div>
 
       <div id="album-cards-grid" class="gallery-grid">
@@ -190,105 +188,59 @@
         <div class="gallery-card" data-album="gatherings"><img src="1797362644139.jpg" alt="1797362644139.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Gatherings & Unity</span><h4>Photo 41</h4><p>1797362644139.jpg</p></div></div>
         <div class="gallery-card" data-album="youth-heritage"><img src="1797362784285.jpg" alt="1797362784285.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Youth & Heritage</span><h4>Photo 42</h4><p>1797362784285.jpg</p></div></div>
         <div class="gallery-card" data-album="milestones"><img src="1797362788544.jpg" alt="1797362788544.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo 43</h4><p>1797362788544.jpg</p></div></div>
-
-        <!-- 9 NEW IMAGES: Replace NEW_IMAGE_44.jpg through NEW_IMAGE_52.jpg with your uploaded filenames -->
-        <div class="gallery-card" data-album="gatherings"><img src="NEW_IMAGE_44.jpg" alt="NEW_IMAGE_44.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Gatherings & Unity</span><h4>Photo 44</h4><p>NEW_IMAGE_44.jpg</p></div></div>
-        <div class="gallery-card" data-album="youth-heritage"><img src="NEW_IMAGE_45.jpg" alt="NEW_IMAGE_45.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Youth & Heritage</span><h4>Photo 45</h4><p>NEW_IMAGE_45.jpg</p></div></div>
-        <div class="gallery-card" data-album="milestones"><img src="NEW_IMAGE_46.jpg" alt="NEW_IMAGE_46.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo 46</h4><p>NEW_IMAGE_46.jpg</p></div></div>
-        <div class="gallery-card" data-album="gatherings"><img src="NEW_IMAGE_47.jpg" alt="NEW_IMAGE_47.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Gatherings & Unity</span><h4>Photo 47</h4><p>NEW_IMAGE_47.jpg</p></div></div>
-        <div class="gallery-card" data-album="youth-heritage"><img src="NEW_IMAGE_48.jpg" alt="NEW_IMAGE_48.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Youth & Heritage</span><h4>Photo 48</h4><p>NEW_IMAGE_48.jpg</p></div></div>
-        <div class="gallery-card" data-album="milestones"><img src="NEW_IMAGE_49.jpg" alt="NEW_IMAGE_49.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo 49</h4><p>NEW_IMAGE_49.jpg</p></div></div>
-        <div class="gallery-card" data-album="gatherings"><img src="NEW_IMAGE_50.jpg" alt="NEW_IMAGE_50.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Gatherings & Unity</span><h4>Photo 50</h4><p>NEW_IMAGE_50.jpg</p></div></div>
-        <div class="gallery-card" data-album="youth-heritage"><img src="NEW_IMAGE_51.jpg" alt="NEW_IMAGE_51.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Youth & Heritage</span><h4>Photo 51</h4><p>NEW_IMAGE_51.jpg</p></div></div>
-        <div class="gallery-card" data-album="milestones"><img src="NEW_IMAGE_52.jpg" alt="NEW_IMAGE_52.jpg" /><div class="gallery-caption"><span class="gallery-album-badge">Milestones & Events</span><h4>Photo 52</h4><p>NEW_IMAGE_52.jpg</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- VIDEOS & MUSIC / AUDIO SECTION -->
-  <section id="media-hub" class="media-section-bg">
-    <div class="section">
-      <h2 class="section-title">DUET KE THIONY GOC Videos & Music</h2>
-      <p class="section-sub">Watch community event videos or listen to DUET KE THIONY GOC songs, cultural music, and audio messages.</p>
-
-      <div class="album-tabs" role="tablist" aria-label="Videos and Music Filter">
-        <button type="button" class="album-tab active" data-media="all" onclick="openMedia('all', 'All Videos & Music', this)">All Videos & Music</button>
-        <button type="button" class="album-tab" data-media="video" onclick="openMedia('video', 'Community Videos', this)">Videos</button>
-        <button type="button" class="album-tab" data-media="audio" onclick="openMedia('audio', 'Music & Audio', this)">Music & Audio</button>
+  <!-- MUSIC & AUDIO SECTION -->
+  <section id="music-section" class="audio-section-bg">
+    <div id="music-panel" class="section open-panel open">
+      <div class="panel-header">
+        <h2 class="panel-title">DUET KE THIONY GOC Music & Audio</h2>
+        <button type="button" class="close-btn" onclick="closeMusicPanel()">Close Music</button>
       </div>
+      <p class="section-sub">Listen to your uploaded DUET KE THIONY GOC songs and audio tracks. Update each <code>src</code> path below to match your exact song filenames.</p>
 
-      <div id="media-panel" class="open-panel open">
-        <div class="panel-header">
-          <h3 id="media-panel-title" class="panel-title">All Videos & Music</h3>
-          <button type="button" class="close-btn" onclick="closeMediaPanel()">Close Media</button>
+      <div class="audio-grid">
+        <div class="audio-card">
+          <div class="audio-top">
+            <span class="gallery-album-badge">Song 01</span>
+            <h4>DUET KE THIONY GOC Track 01</h4>
+            <audio controls preload="metadata">
+              <source src="songs/song-01.mp3" type="audio/mpeg" />
+              Your browser does not support audio playback.
+            </audio>
+          </div>
+          <div class="audio-meta">
+            <p>File: <strong>songs/song-01.mp3</strong></p>
+          </div>
         </div>
 
-        <div class="album-banner">
-          <span id="media-banner-label">Viewing: All Videos & Music</span>
-          <span id="media-banner-count">4 media items</span>
+        <div class="audio-card">
+          <div class="audio-top">
+            <span class="gallery-album-badge">Song 02</span>
+            <h4>DUET KE THIONY GOC Track 02</h4>
+            <audio controls preload="metadata">
+              <source src="songs/song-02.mp3" type="audio/mpeg" />
+              Your browser does not support audio playback.
+            </audio>
+          </div>
+          <div class="audio-meta">
+            <p>File: <strong>songs/song-02.mp3</strong></p>
+          </div>
         </div>
 
-        <div id="media-cards-grid" class="media-grid">
-          <!-- VIDEO ITEM 1: Replace VIDEO_01.mp4 with your uploaded .mp4 video file -->
-          <div class="media-card" data-media-type="video">
-            <div class="media-video-wrap">
-              <video controls preload="metadata" poster="1797362186936.jpg">
-                <source src="VIDEO_01.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-            </div>
-            <div class="media-body">
-              <span class="gallery-album-badge">Community Video</span>
-              <h4>DUET KE THIONY GOC Gathering Highlights</h4>
-              <p>Upload your video file as <strong>VIDEO_01.mp4</strong> (or update the filename in <code>index.html</code>) to play here.</p>
-            </div>
+        <div class="audio-card">
+          <div class="audio-top">
+            <span class="gallery-album-badge">Song 03</span>
+            <h4>DUET KE THIONY GOC Track 03</h4>
+            <audio controls preload="metadata">
+              <source src="songs/song-03.mp3" type="audio/mpeg" />
+              Your browser does not support audio playback.
+            </audio>
           </div>
-
-          <!-- VIDEO ITEM 2: Replace VIDEO_02.mp4 with your uploaded .mp4 video file -->
-          <div class="media-card" data-media-type="video">
-            <div class="media-video-wrap">
-              <video controls preload="metadata" poster="1797358603304.jpg">
-                <source src="VIDEO_02.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-            </div>
-            <div class="media-body">
-              <span class="gallery-album-badge">Cultural Performance</span>
-              <h4>Youth & Heritage Celebration</h4>
-              <p>Upload your video file as <strong>VIDEO_02.mp4</strong> (or update the filename in <code>index.html</code>) to play here.</p>
-            </div>
-          </div>
-
-          <!-- AUDIO / MUSIC ITEM 1: Replace AUDIO_01.mp3 with your uploaded .mp3 music file -->
-          <div class="media-card" data-media-type="audio">
-            <div class="media-audio-banner">
-              <span class="gallery-album-badge">Music & Song</span>
-              <div style="font-weight:800; font-size:1.05rem;">DUET KE THIONY GOC Community Anthem</div>
-              <audio controls preload="metadata">
-                <source src="AUDIO_01.mp3" type="audio/mpeg" />
-                Your browser does not support audio playback.
-              </audio>
-            </div>
-            <div class="media-body">
-              <h4>Track 01 — Community Unity Song</h4>
-              <p>Upload your audio/music file as <strong>AUDIO_01.mp3</strong> (or update the filename in <code>index.html</code>) to listen here.</p>
-            </div>
-          </div>
-
-          <!-- AUDIO / MUSIC ITEM 2: Replace AUDIO_02.mp3 with your uploaded .mp3 audio file -->
-          <div class="media-card" data-media-type="audio">
-            <div class="media-audio-banner">
-              <span class="gallery-album-badge">Heritage Audio</span>
-              <div style="font-weight:800; font-size:1.05rem;">Traditional Song & Elders' Message</div>
-              <audio controls preload="metadata">
-                <source src="AUDIO_02.mp3" type="audio/mpeg" />
-                Your browser does not support audio playback.
-              </audio>
-            </div>
-            <div class="media-body">
-              <h4>Track 02 — Heritage & Blessings</h4>
-              <p>Upload your audio/music file as <strong>AUDIO_02.mp3</strong> (or update the filename in <code>index.html</code>) to listen here.</p>
-            </div>
+          <div class="audio-meta">
+            <p>File: <strong>songs/song-03.mp3</strong></p>
           </div>
         </div>
       </div>
@@ -389,16 +341,25 @@
       activeAlbum = null;
       const panel = document.getElementById('album-panel');
       if (panel) panel.classList.remove('open');
-      document.querySelectorAll('#gallery .album-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.album-tab').forEach(b => b.classList.remove('active'));
       const navBtn = document.getElementById('nav-albums-btn');
       if (navBtn) navBtn.classList.remove('active');
     }
 
-    function closeMediaPanel() {
-      const panel = document.getElementById('media-panel');
+    function openMusicSection() {
+      const panel = document.getElementById('music-panel');
+      if (panel) {
+        panel.classList.add('open');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const navBtn = document.getElementById('nav-music-btn');
+      if (navBtn) navBtn.classList.add('active');
+    }
+
+    function closeMusicPanel() {
+      const panel = document.getElementById('music-panel');
       if (panel) panel.classList.remove('open');
-      document.querySelectorAll('#media-hub .album-tab').forEach(b => b.classList.remove('active'));
-      const navBtn = document.getElementById('nav-media-btn');
+      const navBtn = document.getElementById('nav-music-btn');
       if (navBtn) navBtn.classList.remove('active');
     }
 
@@ -417,8 +378,8 @@
 
     function openAlbum(album, labelText, btn) {
       activeAlbum = album || 'all';
-      document.querySelectorAll('#gallery .album-tab').forEach(b => b.classList.remove('active'));
-      const targetBtn = btn || document.querySelector('#gallery .album-tab[data-album="' + activeAlbum + '"]');
+      document.querySelectorAll('.album-tab').forEach(b => b.classList.remove('active'));
+      const targetBtn = btn || document.querySelector('.album-tab[data-album="' + activeAlbum + '"]');
       if (targetBtn) targetBtn.classList.add('active');
       const navBtn = document.getElementById('nav-albums-btn');
       if (navBtn) navBtn.classList.add('active');
@@ -448,32 +409,6 @@
         return;
       }
       openAlbum(album, labelText, btn);
-    }
-
-    function openMedia(type, labelText, btn) {
-      const activeType = type || 'all';
-      document.querySelectorAll('#media-hub .album-tab').forEach(b => b.classList.remove('active'));
-      const targetBtn = btn || document.querySelector('#media-hub .album-tab[data-media="' + activeType + '"]');
-      if (targetBtn) targetBtn.classList.add('active');
-      const navBtn = document.getElementById('nav-media-btn');
-      if (navBtn) navBtn.classList.add('active');
-      const titleEl = document.getElementById('media-panel-title');
-      if (titleEl) titleEl.textContent = labelText || 'All Videos & Music';
-      const bannerLabel = document.getElementById('media-banner-label');
-      if (bannerLabel) bannerLabel.textContent = 'Viewing: ' + (labelText || 'All Videos & Music');
-      let count = 0;
-      document.querySelectorAll('.media-card').forEach(card => {
-        const match = activeType === 'all' || card.dataset.mediaType === activeType;
-        card.classList.toggle('hidden', !match);
-        if (match) count++;
-      });
-      const countEl = document.getElementById('media-banner-count');
-      if (countEl) countEl.textContent = count + ' media items';
-      const panel = document.getElementById('media-panel');
-      if (panel) {
-        panel.classList.add('open');
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
     }
 
     function toggleIdCard() {
