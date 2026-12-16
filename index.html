@@ -77,6 +77,7 @@
     .audio-card, .video-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
     .audio-card { cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
     .audio-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,0.1); }
+    .audio-card.selected { border-color: var(--primary-mid); }
     .audio-card.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
     .audio-top { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; padding: 16px; border-bottom: 3px solid var(--accent); }
     .audio-top h4, .video-body h4 { margin: 4px 0 0; font-size: 1rem; }
@@ -255,7 +256,7 @@
           <h2 class="panel-title">DUET KE THIONY GOC Music & Playlist</h2>
           <button type="button" class="close-btn" onclick="showPage('home')">Back to Home</button>
         </div>
-        <p class="section-sub">Use the playlist queue below or click any song card to play or pause. Only one song plays at a time.</p>
+        <p class="section-sub">Click another song to pause the current song and select that one—then click Play on it to start.</p>
 
         <div class="upload-box">
           <div class="upload-box-info">
@@ -272,9 +273,9 @@
           <div class="playlist-top">
             <div class="playlist-now" id="playlist-now-playing">Playlist Ready — Select or play any song</div>
             <div class="playlist-controls">
-              <button type="button" class="pl-btn" onclick="playPlaylistStep(-1)">← Prev</button>
-              <button type="button" class="pl-btn active" onclick="playPlaylistCurrent()">▶ Play Current</button>
-              <button type="button" class="pl-btn" onclick="playPlaylistStep(1)">Next →</button>
+              <button type="button" class="pl-btn" onclick="selectPlaylistStep(-1)">← Prev</button>
+              <button type="button" class="pl-btn active" onclick="playSelectedSong()">▶ Play Selected</button>
+              <button type="button" class="pl-btn" onclick="selectPlaylistStep(1)">Next →</button>
               <button type="button" class="pl-btn active" id="auto-next-btn" onclick="toggleAutoNext()">Auto-Next: ON</button>
             </div>
           </div>
@@ -282,7 +283,7 @@
         </div>
 
         <div class="audio-grid" id="audio-cards-grid">
-          <div class="audio-card" data-title="AN MAC MIARIAL — CHONG CHONG DE THIONY" onclick="toggleCardAudio(this)">
+          <div class="audio-card" data-title="AN MAC MIARIAL — CHONG CHONG DE THIONY" onclick="selectSongCard(this)">
             <div class="audio-top">
               <span class="gallery-album-badge">Song 01</span>
               <h4>AN MAC MIARIAL — CHONG CHONG DE THIONY</h4>
@@ -293,11 +294,11 @@
             </div>
             <div class="audio-meta">
               <p>File: <strong>01 - AN MAC MIARIAL_-_CHONG CHONG DE T... AN MAC MIARIAL_-_CHONG CHONG DE THIONY.mp3</strong></p>
-              <span class="play-status">Tap to Play</span>
+              <span class="play-status">Click to Select</span>
             </div>
           </div>
 
-          <div class="audio-card" data-title="THIONY DA AKUEI — MABIONGDA BAAI KONY (LOORDIT)" onclick="toggleCardAudio(this)">
+          <div class="audio-card" data-title="THIONY DA AKUEI — MABIONGDA BAAI KONY (LOORDIT)" onclick="selectSongCard(this)">
             <div class="audio-top">
               <span class="gallery-album-badge">Song 02</span>
               <h4>THIONY DA AKUEI — MABIONGDA BAAI KONY (LOORDIT)</h4>
@@ -308,11 +309,11 @@
             </div>
             <div class="audio-meta">
               <p>File: <strong>01 - THIONY DA AKUEI - MABIONGDA BAAI KONY_-_LOORDIT.mp3</strong></p>
-              <span class="play-status">Tap to Play</span>
+              <span class="play-status">Click to Select</span>
             </div>
           </div>
 
-          <div class="audio-card" data-title="TIOP DE LOOI — ADUNGA DE THIONY" onclick="toggleCardAudio(this)">
+          <div class="audio-card" data-title="TIOP DE LOOI — ADUNGA DE THIONY" onclick="selectSongCard(this)">
             <div class="audio-top">
               <span class="gallery-album-badge">Song 03</span>
               <h4>TIOP DE LOOI — ADUNGA DE THIONY</h4>
@@ -323,11 +324,11 @@
             </div>
             <div class="audio-meta">
               <p>File: <strong>01 - TIOP DE LOOI _-_ADUNGA DE THIONY - TIOP DE LOOI _-_ADUNGA DE THIONY.mp3</strong></p>
-              <span class="play-status">Tap to Play</span>
+              <span class="play-status">Click to Select</span>
             </div>
           </div>
 
-          <div class="audio-card" data-title="DUET KE THIONY GOC Audio 0007" onclick="toggleCardAudio(this)">
+          <div class="audio-card" data-title="DUET KE THIONY GOC Audio 0007" onclick="selectSongCard(this)">
             <div class="audio-top">
               <span class="gallery-album-badge">Song 04</span>
               <h4>DUET KE THIONY GOC Audio 0007</h4>
@@ -338,11 +339,11 @@
             </div>
             <div class="audio-meta">
               <p>File: <strong>AUD-20260416-WA0007.mp3</strong></p>
-              <span class="play-status">Tap to Play</span>
+              <span class="play-status">Click to Select</span>
             </div>
           </div>
 
-          <div class="audio-card" data-title="DUET KE THIONY GOC Audio 0008" onclick="toggleCardAudio(this)">
+          <div class="audio-card" data-title="DUET KE THIONY GOC Audio 0008" onclick="selectSongCard(this)">
             <div class="audio-top">
               <span class="gallery-album-badge">Song 05</span>
               <h4>DUET KE THIONY GOC Audio 0008</h4>
@@ -353,11 +354,11 @@
             </div>
             <div class="audio-meta">
               <p>File: <strong>AUD-20260416-WA0008.mp3</strong></p>
-              <span class="play-status">Tap to Play</span>
+              <span class="play-status">Click to Select</span>
             </div>
           </div>
 
-          <div class="audio-card" data-title="DUET KE THIONY GOC Audio 0009" onclick="toggleCardAudio(this)">
+          <div class="audio-card" data-title="DUET KE THIONY GOC Audio 0009" onclick="selectSongCard(this)">
             <div class="audio-top">
               <span class="gallery-album-badge">Song 06</span>
               <h4>DUET KE THIONY GOC Audio 0009</h4>
@@ -368,7 +369,7 @@
             </div>
             <div class="audio-meta">
               <p>File: <strong>AUD-20260416-WA0009.mp3</strong></p>
-              <span class="play-status">Tap to Play</span>
+              <span class="play-status">Click to Select</span>
             </div>
           </div>
         </div>
@@ -604,6 +605,40 @@
       });
     }
 
+    function selectTrackIndex(idx, { pauseCurrent = true, autoPlay = false } = {}) {
+      const cards = getAudioCards();
+      if (!cards.length) return;
+      currentTrackIndex = ((idx % cards.length) + cards.length) % cards.length;
+      const targetAudio = cards[currentTrackIndex].querySelector('audio');
+
+      if (pauseCurrent) {
+        pauseOtherSongs(autoPlay ? targetAudio : null);
+      }
+
+      if (autoPlay && targetAudio) {
+        targetAudio.play().catch(() => {});
+      }
+
+      syncAudioStates();
+    }
+
+    function selectSongCard(card) {
+      const cards = getAudioCards();
+      const idx = cards.indexOf(card);
+      if (idx === -1) return;
+      // Clicking another card pauses any currently playing song and selects this one;
+      // the user then clicks Play on the player (or "Play Selected") to start it.
+      selectTrackIndex(idx, { pauseCurrent: true, autoPlay: false });
+    }
+
+    function selectPlaylistStep(delta) {
+      selectTrackIndex(currentTrackIndex + delta, { pauseCurrent: true, autoPlay: false });
+    }
+
+    function playSelectedSong() {
+      selectTrackIndex(currentTrackIndex, { pauseCurrent: true, autoPlay: true });
+    }
+
     function buildPlaylistUI() {
       const listEl = document.getElementById('songs-playlist-list');
       const cards = getAudioCards();
@@ -612,44 +647,29 @@
 
       cards.forEach((card, idx) => {
         const title = card.dataset.title || (card.querySelector('h4') ? card.querySelector('h4').textContent : 'Track ' + (idx + 1));
+        const audio = card.querySelector('audio');
+        const isPlaying = audio && !audio.paused;
         const li = document.createElement('li');
         li.className = 'playlist-item' + (idx === currentTrackIndex ? ' current' : '');
-        li.innerHTML = '<span><strong>' + String(idx + 1).padStart(2, '0') + '.</strong> ' + title + '</span><span>Select</span>';
+        li.innerHTML =
+          '<span><strong>' + String(idx + 1).padStart(2, '0') + '.</strong> ' + title + '</span>' +
+          '<span>' + (isPlaying ? 'Playing' : (idx === currentTrackIndex ? 'Selected — Click Play' : 'Select')) + '</span>';
         li.addEventListener('click', () => {
-          currentTrackIndex = idx;
-          playPlaylistCurrent();
+          selectTrackIndex(idx, { pauseCurrent: true, autoPlay: false });
         });
         listEl.appendChild(li);
       });
 
       const activeCard = cards[currentTrackIndex];
+      const activeAudio = activeCard ? activeCard.querySelector('audio') : null;
       const activeTitle = activeCard
         ? (activeCard.dataset.title || (activeCard.querySelector('h4') ? activeCard.querySelector('h4').textContent : 'Track'))
         : 'None';
       const nowEl = document.getElementById('playlist-now-playing');
       if (nowEl) {
-        nowEl.textContent = 'Playlist Track ' + (currentTrackIndex + 1) + ' of ' + cards.length + ': ' + activeTitle;
+        const stateLabel = activeAudio && !activeAudio.paused ? 'Playing' : 'Selected (Click Play)';
+        nowEl.textContent = stateLabel + ' [' + (currentTrackIndex + 1) + '/' + cards.length + ']: ' + activeTitle;
       }
-    }
-
-    function playPlaylistCurrent() {
-      const cards = getAudioCards();
-      if (!cards.length) return;
-      currentTrackIndex = ((currentTrackIndex % cards.length) + cards.length) % cards.length;
-      const audio = cards[currentTrackIndex].querySelector('audio');
-      pauseOtherSongs(audio);
-      buildPlaylistUI();
-      if (audio) {
-        audio.play().catch(() => {});
-      }
-      syncAudioStates();
-    }
-
-    function playPlaylistStep(delta) {
-      const cards = getAudioCards();
-      if (!cards.length) return;
-      currentTrackIndex = (currentTrackIndex + delta + cards.length) % cards.length;
-      playPlaylistCurrent();
     }
 
     function toggleAutoNext() {
@@ -667,30 +687,20 @@
         const audio = card.querySelector('audio');
         const status = card.querySelector('.play-status');
         const isPlaying = audio && !audio.paused;
+        const isSelected = idx === currentTrackIndex;
         card.classList.toggle('playing', Boolean(isPlaying));
-        if (isPlaying) {
-          currentTrackIndex = idx;
-        }
+        card.classList.toggle('selected', isSelected);
         if (status) {
-          status.textContent = isPlaying ? 'Playing — Tap to Pause' : 'Tap to Play';
+          if (isPlaying) {
+            status.textContent = 'Playing — Click Pause';
+          } else if (isSelected) {
+            status.textContent = 'Selected — Click Play';
+          } else {
+            status.textContent = 'Click to Select';
+          }
         }
       });
       buildPlaylistUI();
-    }
-
-    function toggleCardAudio(card) {
-      const audio = card ? card.querySelector('audio') : null;
-      if (!audio) return;
-      const cards = getAudioCards();
-      const idx = cards.indexOf(card);
-      if (idx !== -1) currentTrackIndex = idx;
-      if (audio.paused) {
-        pauseOtherSongs(audio);
-        audio.play().catch(() => {});
-      } else {
-        audio.pause();
-      }
-      syncAudioStates();
     }
 
     function wireAudioEvents() {
@@ -709,8 +719,7 @@
         audio.addEventListener('ended', () => {
           syncAudioStates();
           if (autoNextEnabled) {
-            currentTrackIndex = (idx + 1) % getAudioCards().length;
-            playPlaylistCurrent();
+            selectTrackIndex(idx + 1, { pauseCurrent: true, autoPlay: true });
           }
         });
       });
@@ -728,7 +737,7 @@
         const card = document.createElement('div');
         card.className = 'audio-card';
         card.dataset.title = cleanName;
-        card.setAttribute('onclick', 'toggleCardAudio(this)');
+        card.setAttribute('onclick', 'selectSongCard(this)');
         card.innerHTML =
           '<div class="audio-top">' +
             '<span class="gallery-album-badge">Uploaded Song ' + String(count).padStart(2, '0') + '</span>' +
@@ -737,7 +746,7 @@
           '</div>' +
           '<div class="audio-meta">' +
             '<p>File: <strong>' + file.name + '</strong></p>' +
-            '<span class="play-status">Tap to Play</span>' +
+            '<span class="play-status">Click to Select</span>' +
           '</div>';
         grid.appendChild(card);
       });
