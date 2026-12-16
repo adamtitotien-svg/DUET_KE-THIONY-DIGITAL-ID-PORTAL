@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DUET KE THIONY GOC — DUET KE THIONY DA AKUEI DE GOC Portal & Member ID</title>
-  <meta name="description" content="Official DUET KE THIONY GOC community portal for DUET KE THIONY DA AKUEI DE GOC. Browse photo albums, play community music and audio tracks, and generate your official Membership ID card." />
+  <meta name="description" content="Official DUET KE THIONY GOC community portal for DUET KE THIONY DA AKUEI DE GOC. Browse photo albums, click to play community music and audio tracks, and generate your official Membership ID card." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root { --primary: #0f3d2e; --primary-mid: #166534; --accent: #f59e0b; --accent-light: #fef3c7; --bg: #f8fafc; --text: #0f172a; }
@@ -51,12 +51,15 @@
     .audio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     @media (max-width: 900px) { .audio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) { .audio-grid { grid-template-columns: 1fr; } }
-    .audio-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .audio-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .audio-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,0.1); }
+    .audio-card.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
     .audio-top { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; padding: 16px; border-bottom: 3px solid var(--accent); }
     .audio-top h4 { margin: 4px 0 0; font-size: 1rem; color: #fff; }
     .audio-top audio { width: 100%; margin-top: 12px; height: 36px; }
-    .audio-meta { padding: 12px 16px; }
+    .audio-meta { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .audio-meta p { margin: 0; color: #64748b; font-size: 0.82rem; word-break: break-all; }
+    .play-status { font-size: 0.75rem; font-weight: 800; color: var(--primary); background: var(--accent-light); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
 
     .id-section-bg { background: #eef2f6; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
     .id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
@@ -114,7 +117,7 @@
   <section id="home" class="hero">
     <div class="hero-badge">Official DUET KE THIONY GOC Community Portal</div>
     <h1>DUET KE THIONY GOC — DUET KE THIONY DA AKUEI DE GOC</h1>
-    <p>Unity, Heritage, and Community Progress. Browse DUET KE THIONY GOC photo albums, listen to community songs and audio tracks, or generate your Member ID card.</p>
+    <p>Unity, Heritage, and Community Progress. Browse DUET KE THIONY GOC photo albums, tap any song to play music, or generate your Member ID card.</p>
     <div class="hero-actions">
       <button type="button" class="btn-gold" onclick="toggleIdCard()">Open Member ID Card</button>
       <button type="button" class="btn-outline" onclick="openAlbum('all', 'All Albums', document.querySelector('[data-album=\"all\"]'))">Open All Albums</button>
@@ -199,10 +202,10 @@
         <h2 class="panel-title">DUET KE THIONY GOC Music & Audio</h2>
         <button type="button" class="close-btn" onclick="closeMusicPanel()">Close Music</button>
       </div>
-      <p class="section-sub">Listen to your uploaded DUET KE THIONY GOC songs and audio tracks. Update each <code>src</code> path below to match your exact song filenames.</p>
+      <p class="section-sub">Tap or click any song card to start or pause playback. Update each <code>src</code> path below to match your exact song files (under 25 MB).</p>
 
       <div class="audio-grid">
-        <div class="audio-card">
+        <div class="audio-card" onclick="toggleCardAudio(this)">
           <div class="audio-top">
             <span class="gallery-album-badge">Song 01</span>
             <h4>DUET KE THIONY GOC Track 01</h4>
@@ -213,10 +216,11 @@
           </div>
           <div class="audio-meta">
             <p>File: <strong>songs/song-01.mp3</strong></p>
+            <span class="play-status">Tap to Play</span>
           </div>
         </div>
 
-        <div class="audio-card">
+        <div class="audio-card" onclick="toggleCardAudio(this)">
           <div class="audio-top">
             <span class="gallery-album-badge">Song 02</span>
             <h4>DUET KE THIONY GOC Track 02</h4>
@@ -227,10 +231,11 @@
           </div>
           <div class="audio-meta">
             <p>File: <strong>songs/song-02.mp3</strong></p>
+            <span class="play-status">Tap to Play</span>
           </div>
         </div>
 
-        <div class="audio-card">
+        <div class="audio-card" onclick="toggleCardAudio(this)">
           <div class="audio-top">
             <span class="gallery-album-badge">Song 03</span>
             <h4>DUET KE THIONY GOC Track 03</h4>
@@ -241,6 +246,7 @@
           </div>
           <div class="audio-meta">
             <p>File: <strong>songs/song-03.mp3</strong></p>
+            <span class="play-status">Tap to Play</span>
           </div>
         </div>
       </div>
@@ -337,6 +343,48 @@
     let lbCards = [];
     let lbIndex = 0;
 
+    function pauseOtherAudios(currentAudio) {
+      document.querySelectorAll('#music-section audio').forEach(player => {
+        if (player !== currentAudio) {
+          player.pause();
+        }
+      });
+    }
+
+    function syncAudioStates() {
+      document.querySelectorAll('#music-section .audio-card').forEach(card => {
+        const audio = card.querySelector('audio');
+        const status = card.querySelector('.play-status');
+        const isPlaying = audio && !audio.paused;
+        card.classList.toggle('playing', Boolean(isPlaying));
+        if (status) {
+          status.textContent = isPlaying ? 'Playing — Tap to Pause' : 'Tap to Play';
+        }
+      });
+    }
+
+    function toggleCardAudio(card) {
+      const audio = card ? card.querySelector('audio') : null;
+      if (!audio) return;
+      if (audio.paused) {
+        pauseOtherAudios(audio);
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+      syncAudioStates();
+    }
+
+    document.querySelectorAll('#music-section audio').forEach(audio => {
+      audio.addEventListener('click', event => event.stopPropagation());
+      audio.addEventListener('play', () => {
+        pauseOtherAudios(audio);
+        syncAudioStates();
+      });
+      audio.addEventListener('pause', syncAudioStates);
+      audio.addEventListener('ended', syncAudioStates);
+    });
+
     function closeAlbumPanel() {
       activeAlbum = null;
       const panel = document.getElementById('album-panel');
@@ -357,6 +405,8 @@
     }
 
     function closeMusicPanel() {
+      document.querySelectorAll('#music-section audio').forEach(player => player.pause());
+      syncAudioStates();
       const panel = document.getElementById('music-panel');
       if (panel) panel.classList.remove('open');
       const navBtn = document.getElementById('nav-music-btn');
