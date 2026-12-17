@@ -102,22 +102,22 @@
     .submit-btn:hover { background: var(--primary-mid); }
     .id-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
-    /* Horizontal member card inspired by Jamus card structure, max-width 120px and width 100% */
-    #id-card { max-width: 120px; width: 100%; background: #fff; border-radius: 6px; overflow: hidden; border: 1.5px solid var(--primary); box-shadow: 0 6px 14px rgba(0,0,0,0.14); }
-    .id-header { background: linear-gradient(90deg, var(--primary), var(--primary-mid)); color: #fff; padding: 3px 5px; display: flex; justify-content: space-between; align-items: center; gap: 3px; border-bottom: 1.5px solid var(--accent); }
-    .id-header h2 { margin: 0; font-size: 0.34rem; letter-spacing: 0.1px; text-transform: uppercase; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .id-header span { font-size: 0.3rem; color: #fde68a; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; flex-shrink: 0; }
-    .id-body { padding: 4px; display: flex; gap: 4px; align-items: center; background: #fff; }
-    .id-left-col { display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; }
-    .id-photo { width: 26px; height: 32px; border-radius: 3px; object-fit: cover; border: 1px solid var(--primary); background: #e2e8f0; display: block; }
-    .id-side-tag { font-size: 0.28rem; font-weight: 800; color: var(--primary); background: var(--accent-light); border: 0.5px solid var(--accent); border-radius: 2px; padding: 1px 2px; text-transform: uppercase; line-height: 1; }
-    .id-details { font-size: 0.34rem; line-height: 1.15; flex: 1; min-width: 0; border-left: 1px solid #e2e8f0; padding-left: 4px; }
-    .id-details div { margin-bottom: 1.5px; }
+    /* Horizontal member card inspired by Jamus card structure, max-width 230px */
+    #id-card { max-width: 230px; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; border: 2px solid var(--primary); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
+    .id-header { background: linear-gradient(90deg, var(--primary), var(--primary-mid)); color: #fff; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; border-bottom: 2px solid var(--accent); }
+    .id-header h2 { margin: 0; font-size: 0.52rem; letter-spacing: 0.2px; text-transform: uppercase; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .id-header span { font-size: 0.45rem; color: #fde68a; font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0; }
+    .id-body { padding: 10px; display: flex; gap: 10px; align-items: center; background: #fff; }
+    .id-left-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .id-photo { width: 58px; height: 70px; border-radius: 5px; object-fit: cover; border: 1.5px solid var(--primary); background: #e2e8f0; display: block; }
+    .id-side-tag { font-size: 0.46rem; font-weight: 800; color: var(--primary); background: var(--accent-light); border: 1px solid var(--accent); border-radius: 3px; padding: 2px 5px; text-transform: uppercase; line-height: 1; }
+    .id-details { font-size: 0.58rem; line-height: 1.28; flex: 1; min-width: 0; border-left: 1px solid #e2e8f0; padding-left: 8px; }
+    .id-details div { margin-bottom: 4px; }
     .id-details div:last-child { margin-bottom: 0; }
-    .id-label { font-size: 0.25rem; color: #64748b; text-transform: uppercase; display: block; font-weight: 700; line-height: 1.05; }
+    .id-label { font-size: 0.42rem; color: #64748b; text-transform: uppercase; display: block; font-weight: 700; line-height: 1.1; }
     .id-value { font-weight: 800; color: #0f172a; word-break: break-word; display: block; }
-    .id-name-styled { display: inline-block; font-size: 0.38rem; font-weight: 900; letter-spacing: 0.15px; text-transform: uppercase; color: var(--primary); border-bottom: 1px solid var(--accent); padding-bottom: 0.5px; word-break: break-word; }
-    .id-footer { background: var(--primary); color: #fde68a; padding: 2.5px 5px; font-size: 0.28rem; border-top: 1px solid var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 2px; font-weight: 700; }
+    .id-name-styled { display: inline-block; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; color: var(--primary); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; word-break: break-word; }
+    .id-footer { background: var(--primary); color: #fde68a; padding: 6px 10px; font-size: 0.48rem; border-top: 2px solid var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 4px; font-weight: 700; }
     .id-footer strong { color: #fff; }
 
     .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 200; padding: 20px; align-items: center; justify-content: center; }
@@ -369,6 +369,22 @@
             </div>
             <div class="audio-meta">
               <p>File: <strong>AUD-20260416-WA0009.mp3</strong></p>
+              <span class="play-status">Click to Select</span>
+            </div>
+          </div>
+
+          <!-- REPLACE TITLE AND FILENAME WITH YOUR NEW UPLOADED SONG -->
+          <div class="audio-card" data-title="NEW SONG TITLE" onclick="selectSongCard(this)">
+            <div class="audio-top">
+              <span class="gallery-album-badge">Song 07</span>
+              <h4>NEW SONG TITLE</h4>
+              <audio controls preload="metadata">
+                <source src="YOUR_NEW_SONG_FILE.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-meta">
+              <p>File: <strong>YOUR_NEW_SONG_FILE.mp3</strong></p>
               <span class="play-status">Click to Select</span>
             </div>
           </div>
@@ -626,8 +642,6 @@
       const cards = getAudioCards();
       const idx = cards.indexOf(card);
       if (idx === -1) return;
-      // Clicking another card pauses any currently playing song and selects this one;
-      // the user then clicks Play on the player (or "Play Selected") to start it.
       selectTrackIndex(idx, { pauseCurrent: true, autoPlay: false });
     }
 
